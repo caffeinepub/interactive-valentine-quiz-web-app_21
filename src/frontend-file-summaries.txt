@@ -1,0 +1,22 @@
+{
+  "frontend/src/App.tsx": "Main application component managing the Valentine prompt view state and rendering either the prompt screen or the acceptance confirmation screen with FloatingHearts background.",
+  "frontend/src/components/FloatingHearts.tsx": "Animated floating hearts background component that creates romantic atmosphere with randomly positioned and timed heart particles.",
+  "frontend/src/index.css": "Global styles with romantic pink-and-white Valentine theme using OKLCH colors and custom animations for fade-in, floating, pulsing, and bouncing effects.",
+  "frontend/tailwind.config.js": "Tailwind configuration extending the theme with Valentine color palette tokens mapped to CSS variables for consistent romantic styling.",
+  "frontend/src/features/valentineQuiz/types.ts": "TypeScript type definitions for quiz questions and state management.",
+  "frontend/src/features/valentineQuiz/quizData.ts": "Centralized quiz data containing all 5 questions with options and correct answers matching the exact user-specified dates and details (2 sept 2024 meeting, movie theatre first date, art work gift, Everything preference, 1st nov proposal).",
+  "frontend/src/features/valentineQuiz/screens/WelcomeScreen.tsx": "Landing screen with title, subtitle, start button, and share functionality.",
+  "frontend/src/features/valentineQuiz/screens/QuizScreen.tsx": "Single-question quiz interface that resets local state (selected option, celebration, sparkle) when the question changes, ensuring answer buttons are enabled and animations work correctly for each new question.",
+  "frontend/src/features/valentineQuiz/screens/ResultsPerfectScreen.tsx": "Perfect score (5/5) results screen with winning message, meme image, date coupon, and redeem functionality.",
+  "frontend/src/features/valentineQuiz/screens/ResultsTeaseScreen.tsx": "Non-perfect score results screen with teasing message, meme image, and Valentine trick component.",
+  "frontend/src/features/valentineQuiz/components/ProgressHeader.tsx": "Progress indicator showing current question number and visual progress bar.",
+  "frontend/src/features/valentineQuiz/components/AnswerOptionButton.tsx": "Reusable MCQ option button with hover states, selection feedback, and correct/incorrect visual indicators.",
+  "frontend/src/features/valentineQuiz/components/CelebrationOverlay.tsx": "Animated overlay with confetti hearts and center burst effect for correct answers.",
+  "frontend/src/features/valentineQuiz/components/SparkleBurst.tsx": "Special sparkle animation triggered when \"Everything\" is selected in Q4.",
+  "frontend/src/features/valentineQuiz/components/ValentineTrick.tsx": "Interactive Yes/No widget with escalating button sizes and prompt text changes, ending with celebration.",
+  "frontend/src/components/CopyLinkButton.tsx": "Reusable share button that copies current URL to clipboard with confirmation feedback and fallback support.",
+  "frontend/src/components/AudioToggle.tsx": "Toggle button for enabling/disabling optional background music and sound effects.",
+  "frontend/src/hooks/useAudio.ts": "Custom hook managing audio state with background music loop and sound effect playback methods using Zustand store.",
+  "frontend/src/features/valentinePrompt/ValentinePromptScreen.tsx": "Valentine prompt screen with Yes/No buttons where the No button evades pointer/touch interactions by repositioning itself within container bounds, making it nearly impossible to click.",
+  "frontend/src/features/valentinePrompt/GoodChoiceScreen.tsx": "Confirmation screen displaying \"Good choice ❤️\" message with the generated meme image and animated hearts after Yes is clicked."
+}

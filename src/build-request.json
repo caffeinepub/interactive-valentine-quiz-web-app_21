@@ -1,0 +1,108 @@
+{
+  "kind": "build_request",
+  "title": "Pivot app to a single-purpose Valentine Yes/No page with evasive No and Yes meme reveal",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-14",
+      "text": "Replace the current multi-step Valentine quiz flow in `frontend/src/App.tsx` with a single-purpose Valentine prompt screen that asks the user to be the Valentine's date and only offers two actions: “Yes” and “No”.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ],
+        "quotes": [
+          "Create an interactive web page as a surprise for my girlfriend... have only one purpose: to ask her to be my Valentine.\n\nThere should be two options: Yes or No."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Launching the app shows only the Valentine ask UI (no quiz welcome/questions/results screens).",
+        "The UI presents exactly two choices: a “Yes” button and a “No” button."
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "text": "Implement an evasive “No” interaction: when the user hovers over the “No” button with a cursor, the button moves away so it cannot be clicked; on touch devices (iPad/Chrome), use an equivalent interaction (e.g., on touchstart/pointerdown on “No”) to move it away before a click can be completed.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ],
+        "quotes": [
+          "When she hovers her cursor over No, it should move away so she cannot click it, forcing her to click only on Yes.",
+          "...run it on my iPad using Chrome."
+        ]
+      },
+      "acceptanceCriteria": [
+        "With a mouse/trackpad, moving the cursor onto the “No” button causes it to reposition away immediately.",
+        "On iPad/touch, attempting to press the “No” button causes it to reposition away (or otherwise prevents a successful click) before the action is triggered.",
+        "It is extremely difficult or impossible to activate the “No” action under normal use."
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "text": "When the user clicks “Yes”, transition the screen to show a meme image and the exact message text: “Good choice ❤️”.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ],
+        "quotes": [
+          "When she clicks Yes, show her a meme image telling her “Good choice ❤️”."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Clicking “Yes” reliably replaces the prompt UI with a confirmation view containing the exact text “Good choice ❤️”.",
+        "The confirmation view includes the generated meme image rendered from `frontend/public/assets/generated/` (see image requirements)."
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "text": "Apply a simple romantic pink-and-white visual theme to the single-purpose page (background, buttons, typography) and keep the page fully interactive and usable on iPad Chrome.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ],
+        "quotes": [
+          "The page should be themed romantically with a pink and white color scheme and be fully interactive... run it on my iPad using Chrome."
+        ]
+      },
+      "acceptanceCriteria": [
+        "The primary palette reads as pink + white (no dark/industrial styling).",
+        "Layout is mobile-first responsive and comfortably usable at iPad viewport sizes.",
+        "Interactions (No evasion, Yes reveal) work in Chrome on iPad."
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "text": "Reuse the existing romantic background effects where appropriate (e.g., `frontend/src/components/FloatingHearts.tsx`) to keep the experience playful without adding additional app flows.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The page includes the floating hearts background effect or an equivalent reuse of the existing component.",
+        "No additional multi-step navigation (quiz screens/results flows) is reintroduced."
+      ]
+    }
+  ],
+  "constraints": [
+    "Frontend must remain a React + TypeScript app (no conversion to a separate non-React static site), but the user experience should match a simple HTML/CSS/JS interactive page.",
+    "Do not edit any files under `frontend/src/components/ui` or other `frontend.immutablePaths` listed in SYSTEM_CONTEXT.",
+    "No backend changes are required; keep the Motoko backend as-is unless strictly needed."
+  ],
+  "nonGoals": [
+    "Re-implementing or fixing the existing 5-question quiz flow and branching result screens.",
+    "Adding authentication (Internet Identity) requirements or login UI.",
+    "Adding external APIs, databases, or non-supported integrations."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Square meme image with romantic/cute style and the visible text “Good choice ❤️” (valentine-good-choice-meme.dim_600x600.png)"
+    ],
+    "edits": []
+  }
+}

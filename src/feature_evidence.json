@@ -1,0 +1,99 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-replace-the-current-multi-step-valentine-quiz-flow-in-frontend-src-app-tsx-with-a-single-purpose-valentine-prompt-screen-that-asks-the-user-to-be-the-valentine-s-date-and-only-offers-two-actions-yes-and-no",
+      "featureTitle": "Replace the current multi-step Valentine quiz flow in `frontend/src/App.tsx` with a single-purpose Valentine prompt screen that asks the user to be the Valentine's date and only offers two actions: “Yes” and “No”.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/valentinePrompt/ValentinePromptScreen.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-an-evasive-no-interaction-when-the-user-hovers-over-the-no-button-with-a-cursor-the-button-moves-away-so-it-cannot-be-clicked-on-touch-devices-ipad-chrome-use-an-equivalent-interaction-e-g-on-touchstart-pointerdown-on-no-to-move-it-away-before-a-click-can-be-completed",
+      "featureTitle": "Implement an evasive “No” interaction: when the user hovers over the “No” button with a cursor, the button moves away so it cannot be clicked; on touch devices (iPad/Chrome), use an equivalent interaction (e.g., on touchstart/pointerdown on “No”) to move it away before a click can be completed.",
+      "files": [
+        "frontend/src/features/valentinePrompt/ValentinePromptScreen.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-15"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-when-the-user-clicks-yes-transition-the-screen-to-show-a-meme-image-and-the-exact-message-text-good-choice",
+      "featureTitle": "When the user clicks “Yes”, transition the screen to show a meme image and the exact message text: “Good choice ❤️”.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/valentinePrompt/GoodChoiceScreen.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-16"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-simple-romantic-pink-and-white-visual-theme-to-the-single-purpose-page-background-buttons-typography-and-keep-the-page-fully-interactive-and-usable-on-ipad-chrome",
+      "featureTitle": "Apply a simple romantic pink-and-white visual theme to the single-purpose page (background, buttons, typography) and keep the page fully interactive and usable on iPad Chrome.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-17"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-reuse-the-existing-romantic-background-effects-where-appropriate-e-g-frontend-src-components-floatinghearts-tsx-to-keep-the-experience-playful-without-adding-additional-app-flows",
+      "featureTitle": "Reuse the existing romantic background effects where appropriate (e.g., `frontend/src/components/FloatingHearts.tsx`) to keep the experience playful without adding additional app flows.",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-18"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 9,
+  "summary": "Pivot/addition: create a simple romantic-themed single-purpose Valentine ask page (Yes/No) where the No button evades hover to prevent clicks; clicking Yes shows a “Good choice ❤️” meme image; implemented with plain HTML/CSS/JS and runnable on iPad Chrome.",
+  "architectural_notes": [
+    "Mobile-first responsive single-page web experience with smooth transitions and lightweight animations.",
+    "No login required; keep it simple and fast.",
+    "Provide a shareable link to the quiz experience.",
+    "Use romantic/pastel visual system: gradients, floating hearts background, rounded cards, micro-interactions.",
+    "Optional audio (gentle music/SFX) should be user-friendly (e.g., easy to mute/disable).",
+    "Provide a standalone HTML/CSS/JS page designed to run locally on iPad Chrome (no build tooling required).",
+    "Implement hover/touch-friendly evasive No-button behavior (account for iPad where hover may not exist).",
+    "Use a simple romantic pink/white visual theme with minimal UI complexity."
+  ],
+  "known_issues": [
+    "Deployment/domain slug must be 5–50 characters and contain only letters, numbers, and hyphens (current draft domain attempts violated this constraint).",
+    "Bug: Quiz progression is broken — only the first question works; subsequent questions do not function/advance."
+  ],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Square meme image with romantic/cute style and the visible text “Good choice ❤️” (valentine-good-choice-meme.dim_600x600.png)",
+  "existing_features": [
+    {
+      "id": "feature-replace-the-current-single-screen-valentine-yes-no-interaction-in-frontend-src-app-tsx-with-a-multi-step-flow-containing-1-welcome-screen-2-5-question-mcq-quiz-one-question-at-a-time-and-3-results-screens-that-branch-based-on-score",
+      "title": "Replace the current single-screen Valentine Yes/No interaction in `frontend/src/App.tsx` with a multi-step flow containing: (1) Welcome screen, (2) 5-question MCQ quiz (one question at a time), and (3) Results screens that branch based on score.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-welcome-screen-ui-with-the-exact-user-facing-copy-title-how-well-do-you-know-your-husband-subtitle-a-tiny-test-made-with-love-just-for-you-primary-cta-button-start-the-love-test-that-transitions-into-question-1",
+      "title": "Implement the Welcome Screen UI with the exact user-facing copy: Title: “How Well Do You Know Your Husband? 💖”; Subtitle: “A tiny test made with love just for you”; Primary CTA button: “Start the Love Test →” that transitions into Question 1.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-5-question-multiple-choice-quiz-with-one-question-displayed-at-a-time-a-progress-indicator-e-g-question-2-5-and-or-a-progress-bar-and-the-exact-questions-options-correct-answers-as-provided-add-hover-tap-micro-interactions-on-answer-options-and-smooth-transitions-between-questions",
+      "title": "Implement the 5-question multiple-choice quiz with one question displayed at a time, a progress indicator (e.g., “Question 2/5” and/or a progress bar), and the exact questions/options/correct answers as provided. Add hover/tap micro-interactions on answer options and smooth transitions between questions.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-answer-feedback-animations-on-selecting-an-answer-show-a-heart-confetti-celebration-when-the-answer-is-correct-for-q4-only-if-the-user-selects-everything-show-an-additional-special-sparkle-animation-in-addition-to-any-correct-answer-feedback",
+      "title": "Add answer feedback animations: on selecting an answer, show a heart/confetti celebration when the answer is correct. For Q4 only, if the user selects “Everything”, show an additional special sparkle animation ✨ (in addition to any correct-answer feedback).",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-results-logic-and-result-screens-if-score-is-5-5-show-the-provided-winning-text-exactly-display-a-cute-romantic-cartoon-meme-image-show-a-date-coupon-section-with-the-provided-copy-and-a-button-redeem-my-date-that-on-click-reveals-the-message-your-husband-will-contact-you-shortly-for-booking-if-score-is-5-show-the-provided-teasing-text-exactly-display-a-cute-funny-teasing-meme-image-and-then-show-will-you-still-be-my-valentine-with-two-buttons-yes-and-no",
+      "title": "Implement results logic and result screens:\n- If score is 5/5: show the provided winning text exactly, display a cute romantic/cartoon meme image, show a “DATE COUPON” section with the provided copy, and a button “Redeem My Date 💌” that on click reveals the message “Your husband will contact you shortly for booking 😉”.\n- If score is < 5: show the provided teasing text exactly, display a cute/funny teasing meme image, and then show “Will you still be my Valentine? 💘” with two buttons “Yes 💖” and “No 😈”.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-escalating-valentine-trick-interaction-for-the-5-branch-only-initial-state-shows-will-you-still-be-my-valentine-with-yes-and-no-each-time-the-user-clicks-no-update-the-prompt-text-and-adjust-button-sizes-so-yes-grows-and-no-shrinks-use-the-exact-escalating-copy-sequence-at-minimum-for-the-first-two-no-clicks-first-change-prompt-to-are-you-sure-second-change-prompt-to-you-have-no-escape-and-continue-escalating-until-yes-fills-most-of-the-screen-and-no-becomes-extremely-difficult-to-click-when-yes-is-finally-clicked-show-the-final-message-yay-you-are-my-valentine-forever-with-confetti-hearts-romantic-animation",
+      "title": "Implement the escalating “Valentine trick” interaction for the <5 branch only:\n- Initial state shows “Will you still be my Valentine? 💘” with “Yes 💖” and “No 😈”.\n- Each time the user clicks “No 😈”, update the prompt text and adjust button sizes so “Yes 💖” grows and “No 😈” shrinks.\n- Use the exact escalating copy sequence at minimum for the first two “No” clicks: first change prompt to “Are you sure?? 🥺”, second change prompt to “You have no escape 😌”, and continue escalating until “Yes” fills most of the screen and “No” becomes extremely difficult to click.\n- When “Yes 💖” is finally clicked, show the final message “YAY!!! You are my Valentine forever 💖🌹” with confetti + hearts romantic animation.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-consistent-romantic-pastel-notion-pinterest-valentine-inspired-visual-theme-across-all-screens-using-soft-pastel-gradients-cute-rounded-card-ui-floating-hearts-background-reuse-extend-the-existing-frontend-src-components-floatinghearts-tsx-subtle-animations-and-mobile-first-responsive-layout-do-not-require-login-or-any-authentication-ui",
+      "title": "Apply a consistent romantic, pastel, Notion/Pinterest Valentine-inspired visual theme across all screens using soft pastel gradients, cute rounded card UI, floating hearts background (reuse/extend the existing `frontend/src/components/FloatingHearts.tsx`), subtle animations, and mobile-first responsive layout. Do not require login or any authentication UI.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-shareable-link-affordance-in-the-ui-e-g-a-copy-link-button-that-copies-the-current-page-url-to-the-clipboard-and-provides-a-small-confirmation-state-e-g-copied",
+      "title": "Add a shareable-link affordance in the UI (e.g., a “Copy Link” button) that copies the current page URL to the clipboard and provides a small confirmation state (e.g., “Copied!”).",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-optional-audio-ux-provide-a-simple-toggle-to-enable-disable-gentle-background-music-and-optional-subtle-sound-effects-e-g-select-correct-confetti-defaulting-to-off-until-the-user-enables-it",
+      "title": "Implement optional audio UX: provide a simple toggle to enable/disable gentle background music and optional subtle sound effects (e.g., select/correct/confetti), defaulting to off until the user enables it.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-and-render-the-required-static-meme-images-from-frontend-public-assets-generated-for-the-two-result-branches-perfect-vs-5",
+      "title": "Add and render the required static meme images from `frontend/public/assets/generated/` for the two result branches (perfect vs <5).",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-the-valentine-quiz-flow-so-that-after-answering-question-1-the-app-reliably-advances-to-questions-2-5-and-allows-selecting-an-answer-on-each-subsequent-question",
+      "title": "Fix the Valentine quiz flow so that after answering Question 1, the app reliably advances to Questions 2–5 and allows selecting an answer on each subsequent question.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-per-question-local-ui-state-in-the-quiz-screen-e-g-selected-option-and-celebration-sparkle-flags-resets-whenever-the-displayed-question-changes-so-each-question-starts-in-a-fresh-unselected-state",
+      "title": "Ensure per-question local UI state in the quiz screen (e.g., selected option and celebration/sparkle flags) resets whenever the displayed question changes, so each question starts in a fresh, unselected state.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-harden-quiz-progression-state-updates-in-frontend-src-app-tsx-to-avoid-stale-state-issues-during-the-delayed-transition-e-g-updating-score-and-question-index-safely-when-using-settimeout",
+      "title": "Harden quiz progression state updates in `frontend/src/App.tsx` to avoid stale-state issues during the delayed transition (e.g., updating score and question index safely when using `setTimeout`).",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-the-current-multi-step-valentine-quiz-flow-in-frontend-src-app-tsx-with-a-single-purpose-valentine-prompt-screen-that-asks-the-user-to-be-the-valentine-s-date-and-only-offers-two-actions-yes-and-no",
+      "title": "Replace the current multi-step Valentine quiz flow in `frontend/src/App.tsx` with a single-purpose Valentine prompt screen that asks the user to be the Valentine's date and only offers two actions: “Yes” and “No”.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-an-evasive-no-interaction-when-the-user-hovers-over-the-no-button-with-a-cursor-the-button-moves-away-so-it-cannot-be-clicked-on-touch-devices-ipad-chrome-use-an-equivalent-interaction-e-g-on-touchstart-pointerdown-on-no-to-move-it-away-before-a-click-can-be-completed",
+      "title": "Implement an evasive “No” interaction: when the user hovers over the “No” button with a cursor, the button moves away so it cannot be clicked; on touch devices (iPad/Chrome), use an equivalent interaction (e.g., on touchstart/pointerdown on “No”) to move it away before a click can be completed.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-when-the-user-clicks-yes-transition-the-screen-to-show-a-meme-image-and-the-exact-message-text-good-choice",
+      "title": "When the user clicks “Yes”, transition the screen to show a meme image and the exact message text: “Good choice ❤️”.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-simple-romantic-pink-and-white-visual-theme-to-the-single-purpose-page-background-buttons-typography-and-keep-the-page-fully-interactive-and-usable-on-ipad-chrome",
+      "title": "Apply a simple romantic pink-and-white visual theme to the single-purpose page (background, buttons, typography) and keep the page fully interactive and usable on iPad Chrome.",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-reuse-the-existing-romantic-background-effects-where-appropriate-e-g-frontend-src-components-floatinghearts-tsx-to-keep-the-experience-playful-without-adding-additional-app-flows",
+      "title": "Reuse the existing romantic background effects where appropriate (e.g., `frontend/src/components/FloatingHearts.tsx`) to keep the experience playful without adding additional app flows.",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Welcome/landing screen with title, subtitle, and \"Start the Love Test\" CTA",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "5-question MCQ quiz flow (one question at a time) with progress indicator and option hover micro-interactions",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Correct-answer feedback animations (heart/confetti) and special sparkle animation when selecting \"Everything\" in Q4",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Results logic and result screens for perfect score (5/5) vs <5, including memes and date coupon redeem interaction",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "\"Valentine trick\" interaction: No button shrinks, Yes grows with escalating copy until Yes is clicked; then final celebration animations",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Romantic aesthetic UI theme (soft pastel gradients, floating hearts background, rounded cards, smooth transitions)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Optional gentle background music and subtle sound effects",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Mobile-first responsive design, no-login access, and shareable link",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Single-purpose Valentine prompt page with Yes/No buttons; No button moves away on hover to prevent clicking",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "On Yes click, display a meme image with text “Good choice ❤️”",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Romantic pink/white theme and fully interactive standalone HTML/CSS/JS compatible with iPad Chrome",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Interactive Valentine Quiz Web App",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

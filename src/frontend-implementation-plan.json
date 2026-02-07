@@ -1,0 +1,119 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Single-purpose Valentine Yes/No page with evasive No and Yes meme reveal",
+  "requirements": [
+    {
+      "id": "REQ-14",
+      "summary": "Pivot App.tsx from the multi-step quiz flow to a single Valentine prompt view with exactly two choices: Yes and No.",
+      "acceptanceCriteria": [
+        "Launching the app shows only the Valentine ask UI (no quiz welcome/questions/results screens).",
+        "The UI presents exactly two choices: a “Yes” button and a “No” button."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Remove the quiz step/state machine and render only a single-purpose Valentine prompt screen with exactly two actions (“Yes” and “No”), plus the existing FloatingHearts background. Ensure no other interactive UI remains (e.g., remove AudioToggle, share/restart actions, and external links) so the only actionable controls are the Yes/No buttons."
+        },
+        {
+          "path": "frontend/src/features/valentinePrompt/ValentinePromptScreen.tsx",
+          "operation": "create",
+          "description": "Create a dedicated Valentine prompt screen component that renders the question text and the two actions (“Yes” and “No”), delegating the ‘Yes accepted’ state change back to App. Use shadcn-ui Button (capability: consistent accessible button styling) for the two actions. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "summary": "Implement an evasive No button that repositions on hover (mouse) and on touch/pointer interactions (iPad Chrome) before a click can complete.",
+      "acceptanceCriteria": [
+        "With a mouse/trackpad, moving the cursor onto the “No” button causes it to reposition away immediately.",
+        "On iPad/touch, attempting to press the “No” button causes it to reposition away (or otherwise prevents a successful click) before the action is triggered.",
+        "It is extremely difficult or impossible to activate the “No” action under normal use."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/valentinePrompt/ValentinePromptScreen.tsx",
+          "operation": "modify",
+          "description": "Implement the evasive No interaction using pointer-aware handlers: reposition the No button immediately on mouse hover/pointer enter, and on touch devices use pointerdown/touchstart (capture phase) to move it away and prevent a successful click. Compute new positions within the visible container bounds using element/container measurements, avoid off-screen placement, and keep it responsive across iPad viewports. Use shadcn-ui Button for the No control (capability: consistent button behavior/disabled states). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add (or adjust) a small set of global utility classes/animations as needed to support smooth No-button movement (e.g., transition for transform/left/top) and ensure pointer interactions behave consistently on iPad Chrome without introducing new app flows."
+        }
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "summary": "On Yes click, replace the prompt with a confirmation view showing the exact text “Good choice ❤️” and the generated meme image.",
+      "acceptanceCriteria": [
+        "Clicking “Yes” reliably replaces the prompt UI with a confirmation view containing the exact text “Good choice ❤️”.",
+        "The confirmation view includes the generated meme image rendered from `frontend/public/assets/generated/` (see image requirements)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/valentine-good-choice-meme.dim_600x600.png",
+          "operation": "create",
+          "description": "Add the required generated meme image asset at `frontend/public/assets/generated/valentine-good-choice-meme.dim_600x600.png` so it can be rendered by the confirmation view."
+        },
+        {
+          "path": "frontend/src/features/valentinePrompt/GoodChoiceScreen.tsx",
+          "operation": "create",
+          "description": "Create a confirmation screen that displays the exact message text “Good choice ❤️” and renders the image from `frontend/public/assets/generated/valentine-good-choice-meme.dim_600x600.png`. Keep this view read-only (no extra actions) to preserve the ‘two choices’ constraint before acceptance."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the Yes click to transition from the prompt to the new confirmation screen (GoodChoiceScreen), ensuring the prompt UI is fully replaced and only the confirmation content is shown after acceptance."
+        }
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "summary": "Apply a simple romantic pink-and-white theme and ensure the single-purpose page is mobile-first responsive and fully usable on iPad Chrome.",
+      "acceptanceCriteria": [
+        "The primary palette reads as pink + white (no dark/industrial styling).",
+        "Layout is mobile-first responsive and comfortably usable at iPad viewport sizes.",
+        "Interactions (No evasion, Yes reveal) work in Chrome on iPad."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Adjust the top-level layout/styling to emphasize a pink-and-white romantic theme (background gradient, centered card-like content, comfortable spacing/typography) and ensure the layout remains responsive and touch-friendly for iPad Chrome."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Refine global Valentine theme tokens/utility animations if needed to keep the UI clearly pink + white, improve readability, and support mobile-first responsiveness without introducing dark styling."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "If necessary, extend/adjust Tailwind theme mappings for the existing valentine color tokens to ensure consistent pink-and-white styling across buttons/background/typography (no changes to shadcn/ui source files)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "summary": "Reuse the existing FloatingHearts background effect to keep the experience playful while avoiding reintroducing any quiz/multi-step flows.",
+      "acceptanceCriteria": [
+        "The page includes the floating hearts background effect or an equivalent reuse of the existing component.",
+        "No additional multi-step navigation (quiz screens/results flows) is reintroduced."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Keep and prominently reuse `frontend/src/components/FloatingHearts.tsx` as the background effect for both the prompt and the confirmation view, while removing any remaining quiz screen wiring/imports so no multi-step flow returns."
+        },
+        {
+          "path": "frontend/src/components/FloatingHearts.tsx",
+          "operation": "modify",
+          "description": "Optionally tune density/opacity/performance characteristics (without changing behavior semantics) to ensure the effect stays lightweight and visually pleasant on iPad Chrome, and remains non-interactive (pointer-events-none)."
+        }
+      ]
+    }
+  ]
+}
